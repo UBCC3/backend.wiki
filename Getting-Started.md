@@ -1,4 +1,9 @@
 ## Content
+1. [Prerequisites](#prerequisites)
+2. [Open Babel](#open-babel)
+3. [PostgreSQL](#postgresql)
+4. [Config Environmental Variables](#config-environmental-variables)
+5. [Set Up Python Virtual Environment](#set-up-python-virtual-environment)
 
 ## Prerequisites
 1. Python 3.12
@@ -18,7 +23,7 @@ The dependency, building and installation guidance can be found on [Open Babel](
 - [Linux: Ubuntu, OpenSUSE and Fedora](https://openbabel.org/docs/Installation/install.html#linux)
 - [Others: compile Open Babel yourself](https://openbabel.org/docs/Installation/install.html#compiling-open-babel).
 
-## Install PostgreSQL
+## PostgreSQL
 The dependency, building and installation guidance can be found on [PostgreSQL](https://www.postgresql.org/) website.
 
 [PostgreSQL download page](https://www.postgresql.org/download/)
@@ -32,6 +37,31 @@ Create a database based on sql file [datamodel.sql](https://github.com/UBCC3/UI/
 psql --username=<db_user_name> <databasename> < /path/to/datamodel.sql
 ```
 
+## Config Environmental Variables
+1. Create a file named `.env` in the project root directory
+2. Fill in following environment variables
+```shell
+AUTH0_DOMAIN = (same as front value)
+AUTH0_CLIENTID = (same as front value)
+AUTH0_SECRET = (same as front value)
+AUTH0_AUDIENCE = (same as front value)
+AUTH0_ISSUER = (same as front value)
+AUTH0_ALGO = RS256
+RDS_PASSWORD = database password
+RDS_HOST = database host (aka localhost)
+RDS_USERNAME = database username
+RDS_PORT = database port (5432 for postgre)
+RDS_DBNAME = database name
+AWS_ACCESS_KEY_ID = AWS_access-key
+AWS_SECRET_ACCESS_KEY = aws-secret-key
+AWS_SESSION_TOKEN = aws-session-token
+AWS_REGION_NAME = ca-central-1
+S3_BUCKET = ubchemica-bucket-1
+BASE_URL = http://localhost:8000
+FE_URL = http://localhost:4200
+CLUSTER_LOC = path/to/cluster-api/main.py
+```
+
 ## Set Up Python Virtual Environment
 > The specific versions stated in the requirements file can cause packages to be re-compiled if the current versions are more uptodate. This is turn may force series of packages to be installed in the operating system in order to supply the needed libraries and header files for such compilations. To avoid this, replace all instances of == with >= in requirements.txt to allow the latest versions of the packages to be installed instead. The code should work fine with the updated packages. Only if there is a problem does one need to revert to the older version specified in the requirements file.
 
@@ -40,5 +70,5 @@ psql --username=<db_user_name> <databasename> < /path/to/datamodel.sql
 3. Update pip: `pip install -U pip`
 4. Install package: `pip install  --no-cache-dir -r requirements.txt`
 5. Install Open Babel python library: `pip install openbabel-wheel` （if module is missing)
-5. Start the server at the top-level directory for the API code: `uvicorn app.main:app --reload`
-6.To deactivate the environment: `deactivate`
+6. Start the server at the top-level directory for the API code: `uvicorn app.main:app --reload`
+7. To deactivate the environment: `deactivate`
