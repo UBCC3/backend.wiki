@@ -41,11 +41,11 @@ psql --username=<db_user_name> <databasename> < /path/to/datamodel.sql
 1. Create a file named `.env` in the project root directory
 2. Fill in following environment variables
 ```shell
-AUTH0_DOMAIN = (same as front value)
-AUTH0_CLIENTID = (same as front value)
-AUTH0_SECRET = (same as front value)
-AUTH0_AUDIENCE = (same as front value)
-AUTH0_ISSUER = (same as front value)
+AUTH0_DOMAIN = (same as frontend's value)
+AUTH0_CLIENTID = (same as frontend's value)
+AUTH0_SECRET = (same as frontend's value)
+AUTH0_AUDIENCE = (same as frontend's value)
+AUTH0_ISSUER = (same as frontend's value)
 AUTH0_ALGO = RS256
 RDS_PASSWORD = database password
 RDS_HOST = database host (aka localhost)
